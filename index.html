@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>KhetMitra - Kheti ka Digital Hisab</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="homeScreen">
+<header>
+    <h2>🌾 KhetMitra</h2>
+    <p>खेती का हर हिसाब, एक जगह।</p>
+</header>
+
+
+    <section class="welcome">
+        <h2>नमस्ते किसान जी! 👋</h2>
+        <p>आपका स्वागत है</p>
+    </section>
+
+    <h3>📊 आपका खेती का हिसाब</h3>
+
+    <section class="dashboard">
+
+        <div class="card">
+            <span>🌱 कुल खेत</span>
+            <h2 id="totalFields">05</h2>
+        </div>
+
+        <div class="card">
+            <span>💰 कुल खर्च</span>
+            <h2 id="totalExpenses">₹25,000</h2>
+        </div>
+
+        <div class="card">
+            <span>🌾 कुल कमाई</span>
+            <h2 id="totalIncome">₹80,000</h2>
+        </div>
+
+        <div class="card">
+            <span>📈 कुल मुनाफा</span>
+            <h2 id="totalProfit">₹55,000</h2>
+        </div>
+
+    </section>
+
+    <h3>⚙️ मुख्य सुविधाएँ</h3>
+
+    <section class="features">
+        <button onclick="showFarmerForm()">👨‍🌾 किसान विवरण</button>
+        <button onclick="showFieldForm()">🚜 खेत का विवरण</button>
+        <button onclick="showCropForm()">🌾 फसल का विवरण</button>
+        <button onclick="showExpenseForm()">💸 खेती का खर्च</button>
+        <button onclick="showSaleForm()">🛒 फसल की बिक्री</button> 
+        <button onclick="showProfitForm()">📊 मुनाफे का हिसाब</button>
+  
+    </section></div>
+
+<section id="farmerSection" class="farmer-section" style="display:none;">
+    <h3>👨‍🌾 नया किसान जोड़ें</h3>
+<button type="button" onclick="goHome()">← वापस जाएँ</button>
+    <form id="farmerForm" onsubmit="event.preventDefault(); saveFarmer();">
+        <input type="text" id="farmerName"
+            placeholder="किसान का नाम" required>
+
+        <input type="tel" id="farmerPhone"
+            placeholder="मोबाइल नंबर" required>
+
+        <input type="text" id="farmerVillage"
+            placeholder="गाँव का नाम" required>
+
+        <textarea id="farmerAddress"
+            placeholder="पूरा पता"></textarea>
+
+        <button type="submit">💾 किसान सेव करें</button>
+    </form>
+
+    <h3>📋 किसान की सूची</h3>
+    <div id="farmerList"></div>
+</section>
+
+<!-- नया खेत जोड़ने का फॉर्म -->
+<section id="fieldSection" style="display:none; background:white; padding:20px; margin:20px; border-radius:15px;">
+
+<h2>🌾 नया खेत जोड़ें</h2>
+<button type="button" onclick="goHome()">← वापस जाएँ</button>
+<label for="fieldFarmer">👨‍🌾 Kisan ka naam chunein</label>
+
+<select id="fieldFarmer">
+  <option value="">-- Kisan chunein --</option>
+</select>
+
+<input id="fieldName" type="text" placeholder="खेत का नाम">
+
+
+<input id="fieldBigha" type="number" placeholder="कितना बीघा">
+
+<input id="fieldKattha" type="number" placeholder="कितना कट्ठा">
+
+<input id="fieldDhur" type="number" placeholder="कितना धुर">
+
+
+<input id="landType" type="text" placeholder="जमीन का प्रकार">
+
+<input id="landOwner" type="text" placeholder="जमीन के मालिक का नाम">
+
+<select id="bataiPercent">
+<option value="50-50">50% - 50%</option>
+<option value="60-40">60% - 40%</option>
+<option value="70-30">70% - 30%</option>
+</select>
+
+<button onclick="saveField()">💾 खेत सेव करें</button>
+
+<div id="fieldList"></div>
+
+</section>
+<!-- Fasal ka Vivran -->
+<section id="cropSection" style="display:none;">
+
+    <h2>🌾 Fasal ka Vivran</h2>
+<button type="button" onclick="goHome()">
+⬅️ Wapas Jayein
+</button>
+    <input type="text" id="cropName"
+    placeholder="Fasal ka naam (Dhan, Gehun, Makka)">
+
+    <select id="cropFarmer">
+    <option value="">-- Kisan chunein --</option>
+    </select>
+
+    <select id="cropField">
+    <option value="">-- Khet chunein --</option>
+    </select>
+
+    <label>Buwai ki tarikh:</label>
+    <input type="date" id="sowDate">
+
+    <label>Katai ki tarikh:</label>
+    <input type="date" id="harvestDate">
+
+    <input type="number" id="seedQty"
+    placeholder="Beej ki matra (KG)">
+
+    <input type="number" id="production"
+    placeholder="Kul paidawar (KG)">
+
+    <button type="button" onclick="saveCrop()">💾 Fasal Save Karein</button>
+
+    <h3>📋 Fasal ki Suchi</h3>
+    <div id="cropList"></div>
+
+</section>
+
+<!-- Kheti ka Kharch Section -->
+<section id="expenseSection" style="display:none;">
+
+    <h2>💸 Kheti ka Kharch</h2>
+<button type="button" onclick="goHome()">
+⬅️ Wapas Jayein
+</button>
+    <select id="expenseFarmer">
+    <option value="">-- Kisan chunein --</option>
+    </select>
+
+    <select id="expenseField">
+    <option value="">-- Khet chunein --</option>
+    </select>
+
+    <label>Kharch ka prakar:</label>
+    <select id="expenseType">
+        <option value="">Kharch chune</option>
+        <option value="Beej">Beej</option>
+        <option value="Khaad">Khaad</option>
+        <option value="Dawa">Dawa</option>
+        <option value="Mazdoori">Mazdoori</option>
+        <option value="Diesel / Sinchai">Diesel / Sinchai</option>
+        <option value="Anya">Anya</option>
+    </select>
+
+    <input type="number" id="expenseAmount"
+    placeholder="Kharch ki rakam (₹)">
+
+    <label>Kharch ki date:</label>
+    <input type="date" id="expenseDate">
+
+    <input type="text" id="expenseNote"
+    placeholder="Kharch ka vivaran">
+
+    <button onclick="saveExpense()">💾 Kharch Save Karein</button>
+
+    <h3>📋 Kharch ki Suchi</h3>
+    <div id="expenseList"></div>
+
+</section>
+
+<!-- Fasal ki Bikri Section -->
+<section id="saleSection" style="display:none;">
+
+    <h3>🛒 Fasal ki Bikri</h3>
+
+    <button type="button" onclick="goHome()">⬅️ Wapas Jayein</button>
+
+    <form id="saleForm">
+
+        <select id="saleFarmer" required>
+    <option value="">-- Kisan chunein --</option>
+        </select>
+
+        <select id="saleField" required>
+    <option value="">-- Khet chunein --</option>
+        </select>
+
+        <input type="text" id="saleCrop"
+        placeholder="Fasal ka naam" required>
+
+        <input type="number" id="saleQuantity"
+        placeholder="Bikri ki matra (KG)" required>
+
+        <input type="number" id="saleRate"
+        placeholder="Prati KG bhav (₹)" required>
+
+        <input type="date" id="saleDate" required>
+
+        <input type="text" id="saleNote"
+        placeholder="Bikri ka vivaran">
+
+        <button type="button" onclick="saveSale()">
+        💾 Bikri Save Karein
+        </button>
+
+    </form>
+
+    <h3>📋 Bikri ki Suchi</h3>
+    <div id="saleList"></div>
+
+</section>
+
+<!-- Munafe ka Hisab Section -->
+<section id="profitSection" style="display:none;">
+
+    <h3>📊 Munafe ka Hisab</h3>
+
+    <button type="button" onclick="goHome()">
+        ⬅️ Wapas Jayein
+    </button>
+
+    
+
+<h3>🌾 Har Khet Ka Alag Hisab</h3>
+<div id="fieldProfitList"></div>
+
+    <button type="button" onclick="calculateProfit()">
+        🔄 Hisab Calculate Karein
+    </button>
+
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 KhetMitra</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,315 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f5ef;
+    color: #26372b;
+}
+
+header {
+    background: #176b3a;
+    color: white;
+    padding: 22px 15px;
+    text-align: center;
+}
+
+header h2 {
+    margin-bottom: 7px;
+}
+
+main {
+    padding: 16px;
+}
+
+.welcome {
+    background: #d9efdc;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+}
+
+.welcome h2 {
+    margin-bottom: 8px;
+}
+
+h3 {
+    margin: 20px 0 12px;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.card {
+    background: white;
+    padding: 18px 12px;
+    border-radius: 12px;
+    box-shadow: 0 2px 7px #00000012;
+}
+
+.card span {
+    font-size: 13px;
+}
+
+.card h2 {
+    color: #176b3a;
+    margin-top: 12px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+button {
+    background: #176b3a;
+    color: white;
+    border: none;
+    padding: 16px 8px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    padding: 22px 10px;
+    color: #647568;
+    font-size: 12px;
+}
+
+
+.farmer-section {
+    background: white;
+    padding: 18px;
+    margin-top: 20px;
+    border-radius: 12px;
+}
+
+.farmer-section input,
+.farmer-section textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.farmer-section button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+#farmerList .card {
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+
+
+/* Fasal Form Design */
+#cropSection {
+    background: white;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 15px;
+}
+
+#cropSection h2,
+#cropSection h3 {
+    color: #176b40;
+    margin-bottom: 15px;
+}
+
+#cropSection input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+#cropSection label {
+    display: block;
+    margin-top: 12px;
+    font-size: 16px;
+}
+
+#cropSection button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 12px;
+    background: #176b40;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+#cropList .card {
+    background: #f5fff7;
+    padding: 15px;
+    margin-top: 12px;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+
+/* Kheti ka Kharch Form Design */
+#expenseSection {
+    padding: 15px;
+    margin-top: 15px;
+}
+
+#expenseSection input,
+#expenseSection select {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    margin: 12px 0;
+    font-size: 17px;
+    border: 1px solid #aaa;
+    border-radius: 8px;
+}
+
+#expenseSection label {
+    display: block;
+    font-size: 17px;
+    margin-top: 12px;
+}
+
+#expenseSection button {
+    width: 100%;
+    padding: 16px;
+    font-size: 18px;
+    margin-top: 12px;
+    border-radius: 10px;
+}
+
+#expenseSection h2,
+#expenseSection h3 {
+    font-size: 23px;
+    margin: 18px 0;
+}
+
+/* Fasal ki Bikri Form - Mobile Design */
+#saleSection {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px;
+}
+
+#saleForm {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+}
+
+#saleForm input {
+    width: 100%;
+    min-height: 48px;
+    box-sizing: border-box;
+    font-size: 16px;
+    padding: 10px;
+}
+
+#saleForm button {
+    width: 100%;
+    min-height: 50px;
+    font-size: 17px;
+}
+
+/* Munafe ka Hisab - Large Box Design */
+
+#profitSection {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px;
+}
+
+#profitSection .card {
+    width: 100%;
+    min-height: 110px;
+    box-sizing: border-box;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 12px;
+    text-align: center;
+}
+
+#profitSection .card h2 {
+    font-size: 28px;
+    margin-top: 12px;
+}
+
+#profitSection button {
+    width: 100%;
+    min-height: 50px;
+    font-size: 17px;
+    margin: 10px 0;
+}
+/* Khet ka Vivran - Mobile Design */
+
+#fieldSection {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 16px;
+}
+
+#fieldSection input,
+#fieldSection select,
+#fieldSection textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    margin: 12px 0;
+    font-size: 17px;
+    border: 1px solid #aaa;
+    border-radius: 8px;
+}
+
+#fieldSection label {
+    display: block;
+    font-size: 17px;
+    margin-top: 12px;
+}
+
+#fieldSection button {
+    width: 100%;
+    padding: 14px;
+    font-size: 17px;
+    border-radius: 8px;
+}
+#cropSection select,
+#saleSection select {
+    width: 100%;
+    min-height: 55px;
+    padding: 14px;
+    margin: 12px 0;
+    font-size: 17px;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+.app-logo {
+    display: block;
+    width: 90%;
+    max-width: 300px;
+    height: auto;
+    margin: 15px auto;
+    border-radius: 15px;
+}
